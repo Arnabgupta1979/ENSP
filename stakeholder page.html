@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>For Stakeholders – Seed Sector Performance Dashboard (Ethiopia)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1020;
+      --bg-soft:#131a33;
+      --card:#0f1530;
+      --text:#eef2ff;
+      --muted:#b6c0ff;
+      --brand:#7c9cff;
+      --brand-2:#9ef0ff;
+      --accent:#ffd166;
+      --ok:#00d19a;
+      --danger:#ff6b6b;
+      --shadow: 0 10px 30px rgba(0,0,0,.25), 0 2px 8px rgba(0,0,0,.15);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{
+        --bg:#f6f7fb;
+        --bg-soft:#eef1fb;
+        --card:#ffffff;
+        --text:#101421;
+        --muted:#5c627a;
+        --brand:#3b5bff;
+        --brand-2:#00a7b7;
+        --accent:#e9a80d;
+        --ok:#0aa77a;
+        --danger:#d43d3d;
+        --shadow: 0 10px 24px rgba(16,20,33,.08), 0 2px 6px rgba(16,20,33,.06);
+      }
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1200px 700px at 80% -20%, rgba(124,156,255,.15),transparent 50%), radial-gradient(900px 600px at -10% -10%, rgba(0,167,183,.10),transparent 60%), var(--bg); color:var(--text); line-height:1.6}
+    a{color:var(--brand); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+    header.hero{
+      position:relative;
+      border-radius:calc(var(--radius) + 4px);
+      padding:48px 28px;
+      background:
+        linear-gradient(135deg, rgba(124,156,255,.15), rgba(0,167,183,.12)),
+        linear-gradient(180deg, var(--bg-soft), color-mix(in oklab, var(--bg-soft) 75%, transparent));
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      isolation:isolate;
+    }
+    header.hero::after{
+      content:"";
+      position:absolute; inset:auto -10% -25% -10%;
+      height:260px; filter:blur(60px); opacity:.4; z-index:-1;
+      background: conic-gradient(from 180deg at 50% 50%, var(--brand), var(--brand-2), var(--accent), var(--brand));
+      border-radius:100%;
+    }
+    .eyebrow{letter-spacing:.16em;text-transform:uppercase;font-weight:700;font-size:.75rem;color:var(--muted)}
+    h1{font-size:clamp(28px, 4.5vw, 46px); line-height:1.08; margin:10px 0 16px}
+    .sub{max-width:800px;color:var(--muted);font-size:1.05rem}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:12px 16px;border-radius:14px;border:1px solid color-mix(in oklab, var(--brand) 30%, transparent);
+      background:linear-gradient(180deg, color-mix(in oklab, var(--brand) 24%, transparent), transparent);
+      color:var(--text); font-weight:600; text-decoration:none; box-shadow:var(--shadow);
+      transition:transform .12s ease, box-shadow .12s ease, background .2s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background:linear-gradient(180deg, var(--brand), color-mix(in oklab, var(--brand) 55%, black)); border-color:transparent}
+    .btn.ghost{background:linear-gradient(180deg, color-mix(in oklab, var(--bg) 96%, white), color-mix(in oklab, var(--bg) 96%, black))}
+    .grid{display:grid; gap:18px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-4{grid-template-columns:repeat(4,1fr)}
+    @media (max-width:960px){.grid.cols-3,.grid.cols-4{grid-template-columns:1fr 1fr}}
+    @media (max-width:640px){.grid.cols-3,.grid.cols-4{grid-template-columns:1fr}}
+    .card{
+      background:linear-gradient(180deg, color-mix(in oklab, var(--card) 92%, transparent), color-mix(in oklab, var(--card) 100%, black));
+      border:1px solid color-mix(in oklab, var(--bg) 55%, white);
+      border-radius:var(--radius); padding:18px; box-shadow:var(--shadow)
+    }
+    .icon{
+      width:22px;height:22px;flex:0 0 22px; display:inline-block
+    }
+    .muted{color:var(--muted)}
+    .kicker{font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.14em; font-size:.78rem}
+    .callout{
+      border-radius:var(--radius); padding:16px 18px; display:flex; gap:12px; align-items:flex-start;
+      background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 20%, transparent), transparent);
+      border:1px dashed color-mix(in oklab, var(--accent) 60%, transparent);
+    }
+    .stepper{display:grid; gap:14px}
+    .step{
+      display:grid; grid-template-columns:54px 1fr; gap:12px; align-items:start;
+      background:linear-gradient(180deg, color-mix(in oklab, var(--bg-soft) 70%, transparent), transparent);
+      border:1px solid color-mix(in oklab, var(--bg) 55%, white); border-radius:14px; padding:14px;
+    }
+    .step .num{
+      width:54px;height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+      font-weight:800; background:linear-gradient(180deg, var(--brand), color-mix(in oklab, var(--brand) 40%, black));
+      color:white; box-shadow:var(--shadow)
+    }
+    table{width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border-radius:12px}
+    thead th{background:linear-gradient(180deg, color-mix(in oklab, var(--brand) 16%, transparent), transparent); text-align:left; padding:12px; font-size:.9rem}
+    tbody td{padding:12px;border-top:1px solid color-mix(in oklab, var(--bg) 60%, white)}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;font-size:.85rem;font-weight:700;background:color-mix(in oklab, var(--ok) 10%, transparent); border:1px solid color-mix(in oklab, var(--ok) 50%, transparent)}
+    .accordion{display:grid; gap:10px}
+    details{background:linear-gradient(180deg, color-mix(in oklab, var(--card) 94%, transparent), color-mix(in oklab, var(--card) 100%, black));border:1px solid color-mix(in oklab, var(--bg) 55%, white); border-radius:14px; padding:14px}
+    details[open]{outline:1px solid color-mix(in oklab, var(--brand) 40%, transparent)}
+    summary{cursor:pointer;font-weight:700; display:flex; align-items:center; gap:10px; list-style:none}
+    summary::-webkit-details-marker{display:none}
+    .resources .card{display:flex;gap:14px;align-items:flex-start}
+    .resources .card .icon{margin-top:2px}
+    footer{margin:40px 0 20px;color:var(--muted); font-size:.9rem}
+    .sticky-top{position:sticky; top:-1px; z-index:2}
+    .top-btn{position:fixed; right:16px; bottom:16px; z-index:3}
+    .top-btn .btn{padding:10px 12px; border-radius:12px}
+    .divider{height:1px; background:linear-gradient(90deg, transparent, color-mix(in oklab, var(--bg) 55%, white), transparent); margin:26px 0}
+    /* Print */
+    @media print{
+      header.hero{box-shadow:none; background:white; color:black}
+      .btn,.top-btn{display:none !important}
+      body{background:white;color:black}
+      .card{box-shadow:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="eyebrow">Seed Sector Performance Dashboard · Ethiopia</div>
+      <h1>For Stakeholders: Data Entry &amp; Submission</h1>
+      <p class="sub">
+        This page is for everyone contributing data to the Ethiopia Seed Sector Performance Dashboard. It explains what you need,
+        the exact steps to enter and submit your row, and where to get help. <strong>One user = One Region × One Year × One Row.</strong>
+        Don’t overwrite other rows.
+      </p>
+      <div class="cta" role="group" aria-label="Primary actions">
+        <a class="btn primary" href="#" id="openSheet">
+          <!-- sheet icon -->
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5"/><path d="M14 3v5h5" stroke="currentColor" stroke-width="1.5"/></svg>
+          Open Your Data Entry Sheet
+        </a>
+        <a class="btn ghost" href="#" id="watchVideo">
+          <!-- video icon -->
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7Z" stroke="currentColor" stroke-width="1.5"/><path d="M15 10.5 10 8v8l5-2.5Z" fill="currentColor"/></svg>
+          Watch 5-min Video
+        </a>
+        <a class="btn ghost" href="#" id="downloadManual">
+          <!-- pdf icon -->
+          <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 12V3m0 9 3-3m-3 3-3-3" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="12" width="16" height="8" rx="2" stroke="currentColor" stroke-width="1.5"/></svg>
+          Download Manual (PDF)
+        </a>
+      </div>
+    </header>
+
+    <div class="divider"></div>
+
+    <!-- CHECKLIST -->
+    <section aria-labelledby="need">
+      <div class="kicker" id="need">What you’ll need</div>
+      <div class="grid cols-4" style="margin-top:12px">
+        <div class="card">
+          <strong>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="1.5"/></svg>
+            Access
+          </strong>
+          <div class="muted">Google account with edit access to <em>your</em> stakeholder workbook.</div>
+        </div>
+        <div class="card">
+          <strong>
+            <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="1.5"/></svg>
+            Internet
+          </strong>
+          <div class="muted">Stable connection (avoid Excel desktop—scripts run only in Google Sheets).</div>
+        </div>
+        <div class="card">
+          <strong>
+            <svg class="icon" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M7 9h10M7 12h10M7 15h6" stroke="currentColor" stroke-width="1.5"/></svg>
+            Source data
+          </strong>
+          <div class="muted">Official records or validated estimates for the indicators you report.</div>
+        </div>
+        <div class="card">
+          <strong>
+            <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12h8M8 15h5" stroke="currentColor" stroke-width="1.5"/></svg>
+            Workbook tabs
+          </strong>
+          <div class="muted"><strong>Start</strong>, <strong>Fill here</strong>, <strong>Calculations</strong>, <strong>Variables</strong>. You enter data in <strong>Fill here</strong>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GOLDEN RULE -->
+    <section style="margin-top:16px">
+      <div class="callout" role="note" aria-label="Golden Rule">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v6m0 4h.01" stroke="currentColor" stroke-width="1.5"/></svg>
+        <div>
+          <strong>Golden Rule:</strong> <span class="muted">One user = <b>One Region × One Year × One Row</b>. Do not overwrite other rows. Submit only when your row is complete.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- 4-STEP WORKFLOW -->
+    <section aria-labelledby="workflow">
+      <div class="kicker" id="workflow">Do it in 4 steps</div>
+      <div class="stepper" style="margin-top:12px">
+        <div class="step">
+          <div class="num">1</div>
+          <div>
+            <h3 style="margin:0 0 6px">Open your stakeholder workbook</h3>
+            <div class="muted">Open the Google Sheet online and go to <strong>Fill here</strong>. Do not download to Excel—scripts won’t run there.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">2</div>
+          <div>
+            <h3 style="margin:0 0 6px">Identify yourself &amp; the period</h3>
+            <div class="muted">Use the dropdowns to select <strong>Stakeholder</strong>, <strong>Region</strong>, and <strong>Year</strong> (e.g., RRA → Amhara → 2025). Wrong selections will misplace your data.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">3</div>
+          <div>
+            <h3 style="margin:0 0 6px">Enter the indicator data</h3>
+            <div class="muted">Complete your row for the chosen Region × Year. Hover tips will guide fields (e.g., digital certification, barcode/QR, timelines). Google saves automatically.</div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="num">4</div>
+          <div>
+            <h3 style="margin:0 0 6px">Submit to the Master Database</h3>
+            <div class="muted">
+              Go to <strong>Calculations</strong> → select the <strong>top cell</strong> of the column matching your Region &amp; Year → menu <strong>Database Tools</strong> → <strong>Submit Selected Row to Database</strong> → confirm until you see <em>Success</em>.<br/>
+              <span class="badge" title="First-time setup">First-time authorization</span> If you see “This app isn’t verified”, click <em>Advanced</em> → <em>Go to Database Tools (unsafe)</em> → <em>Allow</em>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- MATRIX SUMMARY -->
+    <section aria-labelledby="matrix">
+      <div class="kicker" id="matrix">Indicator responsibility (summary)</div>
+      <p class="muted" style="margin:.4rem 0 1rem">Counts of indicators each stakeholder answers. Use the “View full matrix” button for the complete mapping (Appendix A).</p>
+      <div class="card sticky-top">
+        <div class="grid cols-3">
+          <div>
+            <table aria-label="Indicator counts per stakeholder">
+              <thead><tr><th>Stakeholder</th><th>Indicators</th></tr></thead>
+              <tbody>
+                <tr><td>EAA</td><td>33</td></tr>
+                <tr><td>MoA</td><td>12</td></tr>
+                <tr><td>National Bank (NBE)</td><td>0</td></tr>
+                <tr><td>EIAR</td><td>3</td></tr>
+                <tr><td>BoA</td><td>6</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <table>
+              <thead><tr><th>Stakeholder</th><th>Indicators</th></tr></thead>
+              <tbody>
+                <tr><td>RRA</td><td>31</td></tr>
+                <tr><td>RARI</td><td>3</td></tr>
+                <tr><td>Seed Companies</td><td>12</td></tr>
+                <tr><td>Distributors</td><td>1</td></tr>
+                <tr><td>Farmers</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:12px">
+            <div class="muted">The full matrix shows “who answers what” down to each indicator and subtopic. We’ll hide questions not applicable to your role in your workbook.</div>
+            <div>
+              <a class="btn" href="#" id="fullMatrix">
+                <svg class="icon" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 8h8M8 12h6M8 16h3" stroke="currentColor" stroke-width="1.5"/></svg>
+                View full matrix (PDF)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- TROUBLESHOOTING -->
+    <section aria-labelledby="trouble">
+      <div class="kicker" id="trouble">Troubleshooting</div>
+      <div class="accordion" style="margin-top:12px">
+        <details>
+          <summary>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            “Database Tools” menu is missing
+          </summary>
+          <div class="muted" style="margin-top:8px">Refresh the Google Sheet; ensure you’re in Google Sheets (not Excel). If it persists, try another browser/incognito.</div>
+        </details>
+        <details>
+          <summary>
+            <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            Nothing happens when I click submit
+          </summary>
+          <div class="muted" style="margin-top:8px">Confirm the correct <strong>top cell</strong> is selected in <strong>Calculations</strong>, and all required fields are filled in <strong>Fill here</strong>. Retry after a refresh.</div>
+        </details>
+        <details>
+          <summary>
+            <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M6 18 18 6M6 6l12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            I submitted the wrong data
+          </summary>
+          <div class="muted" style="margin-top:8px">Don’t overwrite the row. Contact the admin to correct or remove the submission.</div>
+        </details>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- RESOURCES -->
+    <section class="resources" aria-labelledby="resources">
+      <div class="kicker" id="resources">Resources</div>
+      <div class="grid cols-4" style="margin-top:12px">
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 8h8M8 12h6M8 16h3" stroke="currentColor" stroke-width="1.5"/></svg>
+          <div>
+            <h3 style="margin:0 0 4px">Stakeholder Data Entry Manual (PDF)</h3>
+            <p class="muted" style="margin:0 0 8px">Screenshots, step-by-step instructions, and Appendix A (indicator matrix).</p>
+            <a class="btn" href="#" id="manualLink">Open manual</a>
+          </div>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M4 7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7Z" stroke="currentColor" stroke-width="1.5"/><path d="M15 10.5 10 8v8l5-2.5Z" fill="currentColor"/></svg>
+          <div>
+            <h3 style="margin:0 0 4px">Video Walkthrough</h3>
+            <p class="muted" style="margin:0 0 8px">5-minute tutorial of the exact process from “Fill here” to database submission.</p>
+            <a class="btn" href="#" id="videoLink">Watch video</a>
+          </div>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M4 5h16M4 12h16M4 19h16" stroke="currentColor" stroke-width="1.5"/></svg>
+          <div>
+            <h3 style="margin:0 0 4px">Dashboard</h3>
+            <p class="muted" style="margin:0 0 8px">Explore Function &amp; Topic indices. Filter by Region, Stakeholder, and Year.</p>
+            <a class="btn" href="#" id="dashboardLink">Open dashboard</a>
+          </div>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M7 3h10a1 1 0 0 1 1 1v16l-6-3-6 3V4a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5"/></svg>
+          <div>
+            <h3 style="margin:0 0 4px">Homepage</h3>
+            <p class="muted" style="margin:0 0 8px">Learn about the dashboard scope, approach, and how scores are computed.</p>
+            <a class="btn" href="https://sites.google.com/view/seedperformancedashboard/home" target="_blank" rel="noopener">Open homepage</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- CONTACT -->
+    <section aria-labelledby="contact">
+      <div class="kicker" id="contact">Contact</div>
+      <p class="muted">Questions or access issues? Email the dashboard team and include your <strong>Stakeholder</strong>, <strong>Region</strong>, and <strong>Year</strong>.</p>
+      <p><a class="btn" href="mailto:dashboard@example.org">
+        <svg class="icon" viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4V6Z" stroke="currentColor" stroke-width="1.5"/><path d="M4 7.5 12 12l8-4.5" stroke="currentColor" stroke-width="1.5"/></svg>
+        Email us
+      </a></p>
+    </section>
+
+    <footer>
+      © <span id="yr"></span> Seed Sector Performance Dashboard – Ethiopia · Stichting Wageningen Research &amp; Partners
+    </footer>
+  </div>
+
+  <!-- BACK TO TOP -->
+  <div class="top-btn">
+    <a href="#" class="btn" aria-label="Back to top" title="Back to top">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-5 5m5-5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+
+  <script>
+    // Set current year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // TODO: Replace the # links below with your real URLs before publishing.
+    // You can also point these to your Google Drive/YouTube/Google Sites assets.
+    const LINKS = {
+      sheet: "#", // e.g., https://drive.google.com/drive/folders/<stakeholder-folder>
+      video: "https://youtu.be/W57wfXHkFkw", // e.g., https://youtu.be/<your-id>
+      manual: "https://drive.google.com/file/d/1EqoefpGQAr1tzGfLeH0xLxPwUeZgvRix/view?usp=sharing", // e.g., https://drive.google.com/file/d/<id>/view
+      dashboard: "https://docs.google.com/spreadsheets/d/1DE8ixfykx5dT23xYcYZCdTezoTgPcEnewSIuKK0xeLQ/edit?gid=186522407#gid=186522407", // e.g., your published Looker Studio / Power BI / Sites page
+      matrix: "#", // e.g., PDF appendix A
+    };
+
+    document.getElementById('openSheet').href = LINKS.sheet;
+    document.getElementById('watchVideo').href = LINKS.video;
+    document.getElementById('downloadManual').href = LINKS.manual;
+    document.getElementById('dashboardLink').href = LINKS.dashboard;
+    document.getElementById('manualLink').href = LINKS.manual;
+    document.getElementById('videoLink').href = LINKS.video;
+    document.getElementById('fullMatrix').href = LINKS.matrix;
+
+    // Smooth scroll for same-page anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href');
+        if(id.length>1){
+          const node = document.querySelector(id);
+          if(node){ e.preventDefault(); node.scrollIntoView({behavior:'smooth', block:'start'}); }
+        }
+      });
+    });
+
+    // Improve details/summary keyboard focus visibility
+    document.querySelectorAll('details').forEach(d=>{
+      d.addEventListener('toggle', ()=>{
+        if(d.open){ d.setAttribute('aria-expanded','true'); } else { d.setAttribute('aria-expanded','false'); }
+      })
+    });
+  </script>
+</body>
+</html>
